@@ -14,7 +14,7 @@
 
 ## About the Project
 
-cybersec-agent is a standalone project for building AI-driven cybersecurity agents. It combines LangChain and LangGraph with local LLMs via Ollama to create intelligent security assistants capable of reasoning over cybersecurity tasks.
+cybersec-agent is a standalone project for building AI-driven cybersecurity agents. It combines LangChain and LangGraph with LLMs - either local models via Ollama or cloud models such as OpenAI - to create intelligent security assistants capable of reasoning over cybersecurity tasks.
 
 Modern adversaries increasingly use AI-enabled tactics, and traditional playbook-driven workflows struggle with alert fatigue and resource constraints. This project explores autonomous AI agents for security operations, supporting faster detection, response, and decision-making across defensive and offensive cybersecurity use cases.
 
@@ -103,7 +103,7 @@ cybersec-agent/
 
 ## Features
 
-- Local LLM support via Ollama (no cloud API key required for local models)
+- LLM flexibility - run locally via Ollama or connect to cloud models such as OpenAI
 - LangChain and LangGraph integration for agentic workflows
 - LangSmith tracing for observability and debugging
 - ChromaDB vector store for memory and knowledge
