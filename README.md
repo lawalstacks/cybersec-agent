@@ -1,5 +1,9 @@
 # cybersec-agent
 
+<p align="center">
+  <img src="logo.svg" alt="cybersec-agent logo" width="120" height="120" />
+</p>
+
 **Author:** Kazeem
 
 ![Python](https://img.shields.io/badge/Python-3.12%2B-blue?logo=python)
