@@ -61,29 +61,44 @@ Create a `.env` file in the project root:
 # Local LLM (Ollama)
 USE_LOCAL_LLM=true
 LOCAL_MODEL=qwen2.5:3b
+OLLAMA_BASE_URL=http://localhost:11434/v1
+
+# External OpenAI-compatible provider (e.g. https://brewkeg.dev/v1)
+# USE_LOCAL_LLM=false or unset
+OPENAI_BASE_URL=https://brewkeg.dev/v1
+OPENAI_API_KEY=your_external_api_key
+
+# Cloud OpenAI (default if no base URL)
+# OPENAI_API_KEY=your_openai_api_key
+export OPENAI_MODEL=gpt-5.6-sol  # optional: cloud/external model (default shown)
 
 # LangSmith Tracing (optional)
 LANGCHAIN_TRACING_V2=true
 LANGCHAIN_API_KEY=your_langsmith_api_key
 LANGCHAIN_PROJECT=cybersec-agent
 LANGCHAIN_ENDPOINT=https://api.smith.langchain.com
-
-# OpenAI (if using cloud models)
-OPENAI_API_KEY=your_openai_api_key
 ```
 
 ### Run
 
+From the project root:
+
 Basic agent test:
 
 ```bash
-.venv/bin/python hello_agent.py
+.venv/bin/python src/agents/hello_agent.py
 ```
 
 LangSmith tracing test:
 
 ```bash
-.venv/bin/python test_tracing.py
+.venv/bin/python src/agents/test_tracing.py
+```
+
+SIEM agent (Streamlit):
+
+```bash
+.venv/bin/python -m streamlit run src/agents/siem_agent.py
 ```
 
 ---
@@ -96,11 +111,20 @@ cybersec-agent/
 ├── .gitignore            # Git ignore rules
 ├── .python-version       # Python version pin
 ├── main.py               # Entry point
-├── hello_agent.py        # Hello agent test script
-├── test_tracing.py       # LangSmith tracing test script
 ├── pyproject.toml        # Project metadata and dependencies (uv)
 ├── uv.lock               # Locked dependency versions
-└── README.md             # This file
+├── README.md             # This file
+├── logo.svg              # Project logo
+└── src/
+    ├── __init__.py
+    ├── core/
+    │   ├── __init__.py
+    │   └── llm_factory.py    # Shared LLM factory (local / cloud / external)
+    └── agents/
+        ├── __init__.py
+        ├── hello_agent.py    # Hello agent test script
+        ├── test_tracing.py   # LangSmith tracing test script
+        └── siem_agent.py     # AI-powered SIEM log analyzer agent
 ```
 
 ---
